@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitBond</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f0f0f;
+  color: white;
+  text-align: center;
+}
+/* LANGUAGE BUTTON */
+.language-box {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+select {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+/* HERO */
+.hero {
+  padding: 80px 20px;
+}
+.hero h1 {
+  font-size: 40px;
+}
+.hero p {
+  color: #bbb;
+}
+/* INPUT */
+.input-box {
+  margin-top: 20px;
+}
+input {
+  padding: 12px;
+  width: 250px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+/* BUTTON */
+.button {
+  margin: 10px;
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+.primary {
+  background: #ff2e63;
+  color: white;
+}
+.secondary {
+  background: transparent;
+  border: 1px solid #ff2e63;
+  color: #ff2e63;
+}
+/* VS SECTION */
+.vs-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+.player {
+  width: 200px;
+}
+.vs {
+  font-size: 50px;
+  margin: 0 30px;
+  color: #ff2e63;
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  50% { transform: scale(1.3); }
+}
+/* BAR */
+.bar {
+  background: #333;
+  height: 10px;
+  border-radius: 5px;
+  margin-top: 8px;
+}
+.fill-you {
+  background: #4caf50;
+  width: 70%;
+  height: 10px;
+}
+.fill-opponent {
+  background: #ff2e63;
+  width: 85%;
+  height: 10px;
+}
+/* HIDDEN */
+.hidden {
+  display: none;
+  margin-top: 30px;
+}
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  margin: 10px auto;
+  width: 250px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.card:hover {
+  background: #2a2a2a;
+}
+.matching {
+  color: #ff2e63;
+  font-size: 18px;
+}
+.success {
+  color: #4caf50;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<!-- LANGUAGE -->
+<div class="language-box">
+  <select onchange="changeLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="zh">中文</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="jp">日本語</option>
+    <option value="kr">한국어</option>
+  </select>
+</div>
+<!-- HERO -->
+<div class="hero">
+  <h1 id="title">
+    Get Your Plan.<br>Win Through Competition.
+  </h1>
+  <p id="subtitle">
+    Turn your fitness journey into a competitive game.
+  </p >
+  <!-- EMAIL -->
+  <div class="input-box">
+    <input type="email" id="email" placeholder="Enter your email">
+    <br>
+    <button class="button primary" id="joinBtn" onclick="register()">
+      Join Now
+    </button>
+    <p id="successMsg" class="success"></p >
+  </div>
+  <button class="button primary" id="rivalBtn" onclick="showMatch()">
+    Find Your Rival
+  </button>
+  <button class="button secondary" id="challengeBtn" onclick="showChallenge()">
+    Start a Challenge
+  </button>
+</div>
+<!-- VS -->
+<div class="vs-section">
+  <!-- YOU -->
+  <div class="player">
+    <svg width="120" height="160">
+      <circle cx="60" cy="30" r="20" fill="#ffd1a4"/>
+      <rect x="40" y="50" width="40" height="50" fill="#4caf50"/>
+      <rect x="15" y="60" width="30" height="10" fill="#4caf50"/>
+      <rect x="75" y="60" width="30" height="10" fill="#4caf50"/>
+      <rect x="45" y="100" width="10" height="40" fill="#999"/>
+      <rect x="65" y="100" width="10" height="40" fill="#999"/>
+      <circle cx="15" cy="65" r="10" fill="#ff2e63"/>
+      <circle cx="105" cy="65" r="10" fill="#ff2e63"/>
+    </svg>
+    <p>You 🔥</p >
+    <p style="font-size:14px; color:#aaa;">
+      ⚔️ Monthly Battles: 12
+    </p >
+    <div class="bar">
+      <div class="fill-you"></div>
+    </div>
+  </div>
+  <div class="vs">VS</div>
+  <!-- ASEN -->
+  <div class="player">
+    <svg width="120" height="160">
+      <circle cx="60" cy="30" r="20" fill="#ffd1a4"/>
+      <rect x="40" y="50" width="40" height="50" fill="#ff2e63"/>
+      <rect x="15" y="60" width="30" height="10" fill="#ff2e63"/>
+      <rect x="75" y="60" width="30" height="10" fill="#ff2e63"/>
+      <rect x="45" y="100" width="10" height="40" fill="#999"/>
+      <rect x="65" y="100" width="10" height="40" fill="#999"/>
+      <circle cx="15" cy="65" r="10" fill="#4caf50"/>
+      <circle cx="105" cy="65" r="10" fill="#4caf50"/>
+    </svg>
+    <p>Asen 😈</p >
+    <p style="font-size:14px; color:#aaa;">
+      ⚔️ Monthly Battles: 18
+    </p >
+    <div class="bar">
+      <div class="fill-opponent"></div>
+    </div>
+  </div>
+</div>
+<!-- MATCH -->
+<div id="matchSection" class="hidden">
+  <p class="matching">🔍 Matching you with someone at your level...</p >
+</div>
+<!-- CHALLENGE -->
+<div id="challengeSection" class="hidden">
+  <h2>Choose Your Challenge</h2>
+  <div class="card">🏃 Steps Competition</div>
+  <div class="card">⏱ Workout Time Battle</div>
+  <div class="card">🔥 Calories Burn</div>
+  <div class="card">⚖️ Weight Loss Duel</div>
+  <button class="button primary" onclick="showAvatar()">Next</button>
+</div>
+<!-- AVATAR -->
+<div id="avatarSection" class="hidden">
+  <h2>Choose Your Fighter</h2>
+  <div class="card">🥊 Boxer</div>
+  <div class="card">🏃 Runner</div>
+  <div class="card">⚔️ Warrior</div>
+</div>
+<script>
+/* LANGUAGE SWITCH */
+function changeLanguage(lang) {
+  const text = {
+    en: {
+      title: "Get Your Plan.<br>Win Through Competition.",
+      subtitle: "Turn your fitness journey into a competitive game.",
+      join: "Join Now",
+      rival: "Find Your Rival",
+      challenge: "Start a Challenge"
+    },
+    zh: {
+      title: "制定你的计划。<br>通过竞争获胜。",
+      subtitle: "把你的健身旅程变成一场竞技游戏。",
+      join: "立即加入",
+      rival: "寻找对手",
+      challenge: "开始挑战"
+    },
+    es: {
+      title: "Obtén tu plan.<br>Gana a través de la competencia.",
+      subtitle: "Convierte tu entrenamiento en un juego competitivo.",
+      join: "Únete Ahora",
+      rival: "Encuentra un Rival",
+      challenge: "Comenzar Desafío"
+    },
+    fr: {
+      title: "Obtenez votre plan.<br>Gagnez grâce à la compétition.",
+      subtitle: "Transformez votre fitness en jeu compétitif.",
+      join: "Rejoindre",
+      rival: "Trouver un Rival",
+      challenge: "Commencer"
+    },
+    jp: {
+      title: "あなたのプランを作ろう。<br>競争で勝利しよう。",
+      subtitle: "フィットネスを競争ゲームに変えよう。",
+      join: "参加する",
+      rival: "ライバルを探す",
+      challenge: "チャレンジ開始"
+    },
+    kr: {
+      title: "당신의 계획을 시작하세요.<br>경쟁을 통해 승리하세요.",
+      subtitle: "피트니스를 경쟁 게임으로 바꾸세요.",
+      join: "지금 가입",
+      rival: "라이벌 찾기",
+      challenge: "챌린지 시작"
+    }
+  };
+  document.getElementById("title").innerHTML = text[lang].title;
+  document.getElementById("subtitle").innerHTML = text[lang].subtitle;
+  document.getElementById("joinBtn").innerHTML = text[lang].join;
+  document.getElementById("rivalBtn").innerHTML = text[lang].rival;
+  document.getElementById("challengeBtn").innerHTML = text[lang].challenge;
+}
+/* BUTTONS */
+function showMatch() {
+  document.getElementById("matchSection").style.display = "block";
+}
+function showChallenge() {
+  document.getElementById("challengeSection").style.display = "block";
+}
+function showAvatar() {
+  document.getElementById("avatarSection").style.display = "block";
+}
+/* REGISTER */
+function register() {
+  let email = document.getElementById("email").value;
+  let msg = document.getElementById("successMsg");
+  if(email === "") {
+    msg.innerHTML = "Please enter your email.";
+    msg.style.color = "red";
+  } else {
+    msg.innerHTML = "✅ Successfully joined FitBond!";
+    msg.style.color = "#4caf50";
+  }
+}
+</script>
+</body>
+</html>
